@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "egs-rag"
 version = "1.0.0"
-description = "Evidence-aware, Structure-Guided Retrieval-Augmented Generation"
+description = "Evidence-Guided Selective Retrieval-Augmented Generation for Multi-Hop Question Answering"
 authors = ["EGS-RAG Authors"]
 license = "Apache-2.0"
 readme = "README.md"

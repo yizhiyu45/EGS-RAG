@@ -1,6 +1,6 @@
 # EGS-RAG
 
-**Evidence-aware, Structure-Guided Retrieval-Augmented Generation** for multi-hop question answering.
+**Evidence-Guided Selective Retrieval-Augmented Generation** for Multi-Hop Question Answering.
 
 ![EGS-RAG main framework](docs/EGS-RAG_Framework.png)
 

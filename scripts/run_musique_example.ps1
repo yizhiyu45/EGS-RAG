@@ -27,10 +27,10 @@ try {
         python -m graphrag init --root $datasetRoot
     }
     python -m graphrag index --root $datasetRoot
-    python -m esg_rag.preflight $datasetRoot --require-index
-    python -m esg_rag.retrieve $datasetRoot $Limit
-    python -m esg_rag.generate $datasetRoot rf-dqd
-    python -m esg_rag.select $datasetRoot rf-dqd standard --limit $Limit
+    python -m egs_rag.preflight $datasetRoot --require-index
+    python -m egs_rag.retrieve $datasetRoot $Limit
+    python -m egs_rag.generate $datasetRoot rf-dqd
+    python -m egs_rag.select $datasetRoot rf-dqd standard --limit $Limit
 } finally {
     Pop-Location
 }

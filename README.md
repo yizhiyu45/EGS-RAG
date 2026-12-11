@@ -1,14 +1,14 @@
-# ESG-RAG
+# EGS-RAG
 
 **Evidence-aware, Structure-Guided Retrieval-Augmented Generation** for multi-hop question answering.
 
-![ESG-RAG main framework](docs/ESG-RAG_Framework.png)
+![EGS-RAG main framework](docs/EGS-RAG_Framework.png)
 
 ### Supplementary overview
 
-![ESG-RAG supplementary overview](docs/ESG-RAG_Figure1.png)
+![EGS-RAG supplementary overview](docs/EGS-RAG_Figure1.png)
 
-ESG-RAG keeps only the code needed by the paper's method. It extends GraphRAG 0.4.1 with three stages:
+EGS-RAG keeps only the code needed by the paper's method. It extends GraphRAG 0.4.1 with three stages:
 
 1. **Structure-guided indexing** selects representative and bridge chunks from a semantic k-NN graph while building a lightweight keyword index.
 2. **Retrieval-feedback decomposition (RF-DQD)** executes dependency-aware subqueries and accumulates structured and textual evidence separately.
@@ -16,7 +16,7 @@ ESG-RAG keeps only the code needed by the paper's method. It extends GraphRAG 0.
 
 ## Installation
 
-ESG-RAG supports Python 3.10-3.12.
+EGS-RAG supports Python 3.10-3.12.
 
 ```bash
 python -m venv .venv
@@ -31,7 +31,7 @@ Poetry users can run `poetry install` instead.
 Verify the Python version and installed packages without making any API call:
 
 ```bash
-python -m esg_rag.preflight
+python -m egs_rag.preflight
 ```
 
 ## Dataset layout
@@ -75,19 +75,19 @@ python -m graphrag init --root workspace/my-dataset
 python -m graphrag index --root workspace/my-dataset
 
 # Optional: verify dataset inputs and all generated index files.
-python -m esg_rag.preflight workspace/my-dataset --require-index
+python -m egs_rag.preflight workspace/my-dataset --require-index
 
 # 2. RF-DQD dual-channel retrieval. The optional number limits samples (max 500).
-python -m esg_rag.retrieve workspace/my-dataset 500
+python -m egs_rag.retrieve workspace/my-dataset 500
 
 # 3. Generate one candidate answer per evidence channel.
-python -m esg_rag.generate workspace/my-dataset rf-dqd
+python -m egs_rag.generate workspace/my-dataset rf-dqd
 
 # 4. Cross-evidence selection and conditional fusion.
-python -m esg_rag.select workspace/my-dataset rf-dqd standard
+python -m egs_rag.select workspace/my-dataset rf-dqd standard
 ```
 
-The generated `settings.yaml` already uses ESG-RAG's default topology selector (`budget=0.8`, `knn_edges=2`, `split_size=150`). These values can be changed under `chunks` for controlled experiments.
+The generated `settings.yaml` already uses EGS-RAG's default topology selector (`budget=0.8`, `knn_edges=2`, `split_size=150`). These values can be changed under `chunks` for controlled experiments.
 
 The final predictions are written below the dataset's `output/` directory as `answer-gpt4omini-aligned-dual-channel-cross-evidence-fusion-rf-dqd-raw.json`.
 
@@ -105,22 +105,22 @@ Useful environment variables:
 | `RF_DQD_STRUCTURAL_TOKENS` | `12000` | Structured-channel context budget |
 | `RF_DQD_TEXTUAL_TOKENS` | `12000` | Textual-channel context budget |
 
-Run `python -m esg_rag.select --help` to inspect evidence-scoring weights and thresholds.
+Run `python -m egs_rag.select --help` to inspect evidence-scoring weights and thresholds.
 
 ## Repository structure
 
 ```text
-esg_rag/
+egs_rag/
 |-- indexing.py       # structure-guided chunk selection and keyword indexing
 |-- topology.py       # representative/bridge selector
 |-- decompose.py      # RF-DQD
 |-- retrieve.py       # dual-channel retrieval and trace generation
 |-- generate.py       # channel-specific answer generation
 `-- select.py         # cross-evidence decision and conditional fusion
-graphrag/             # GraphRAG 0.4.1 base, adapted for ESG-RAG indexing
+graphrag/             # GraphRAG 0.4.1 base, adapted for EGS-RAG indexing
 tests/                # offline unit and CLI smoke tests
 examples/musique/     # bundled 500-question reproducibility example
-docs/                 # ESG-RAG framework figure
+docs/                 # EGS-RAG framework figure
 scripts/              # executable example pipeline
 ```
 

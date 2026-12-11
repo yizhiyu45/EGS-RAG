@@ -1,4 +1,4 @@
-"""Offline environment and dataset checks for ESG-RAG."""
+"""Offline environment and dataset checks for EGS-RAG."""
 
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def check_dataset(root: Path, require_index: bool = False) -> list[str]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Check ESG-RAG before a run.")
+    parser = argparse.ArgumentParser(description="Check EGS-RAG before a run.")
     parser.add_argument("dataset_root", nargs="?", type=Path)
     parser.add_argument(
         "--require-index",
@@ -88,7 +88,7 @@ def main() -> None:
         for error in errors:
             print(f"[FAIL] {error}")
         raise SystemExit(1)
-    print("[OK] ESG-RAG preflight checks passed.")
+    print("[OK] EGS-RAG preflight checks passed.")
 
 
 if __name__ == "__main__":

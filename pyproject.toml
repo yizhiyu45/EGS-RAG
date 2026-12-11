@@ -1,11 +1,11 @@
 [tool.poetry]
-name = "esg-rag"
+name = "egs-rag"
 version = "1.0.0"
 description = "Evidence-aware, Structure-Guided Retrieval-Augmented Generation"
-authors = ["ESG-RAG Authors"]
+authors = ["EGS-RAG Authors"]
 license = "Apache-2.0"
 readme = "README.md"
-packages = [{ include = "esg_rag" }, { include = "graphrag" }]
+packages = [{ include = "egs_rag" }, { include = "graphrag" }]
 
 [tool.poetry.scripts]
 graphrag = "graphrag.cli.main:app"

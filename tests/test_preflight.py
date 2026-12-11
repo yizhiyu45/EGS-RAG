@@ -1,6 +1,6 @@
 import json
 
-from esg_rag.preflight import check_dataset
+from egs_rag.preflight import check_dataset
 
 
 def test_dataset_preflight_accepts_minimal_inputs(tmp_path):

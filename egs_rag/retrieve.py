@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 """
-ESG-RAG 双通道上下文生成脚本。
+EGS-RAG 双通道上下文生成脚本。
 
-本脚本实现 ESG-RAG 的检索反馈双通道上下文生成流程：
+本脚本实现 EGS-RAG 的检索反馈双通道上下文生成流程：
 1. 一次初始化结构通道与关键词文本通道；
 2. 原问题和每个实际子查询都执行双通道检索；
 3. 使用 RF-DQD 依赖式执行子查询；
@@ -12,7 +12,7 @@ ESG-RAG 双通道上下文生成脚本。
 6. 分别保存可直接用于后续答案生成的两个上下文文件。
 
 运行示例：
-    python -m esg_rag.retrieve <dataset_root> 10
+    python -m egs_rag.retrieve <dataset_root> 10
 
 参数：
     第1个参数：项目根目录
@@ -63,7 +63,7 @@ from graphrag.query.structured_search.local_search.search import (
 )
 from graphrag.vector_stores.lancedb import LanceDBVectorStore
 
-from esg_rag.decompose import (
+from egs_rag.decompose import (
     ChannelRetrieval,
     RFDQDConfig,
     RetrievalFeedbackQueryDecomposer,
@@ -199,7 +199,7 @@ def wrap_query_context(
 
 
 # =============================================================================
-# ESG-RAG 索引加载
+# EGS-RAG 索引加载
 # =============================================================================
 
 
@@ -1418,10 +1418,10 @@ def main() -> None:
     if len(sys.argv) not in {2, 3}:
         print(
             "用法：\n"
-            "python -m esg_rag.retrieve "
+            "python -m egs_rag.retrieve "
             "[root_path] [sample_size]\n\n"
             "示例：\n"
-            "python -m esg_rag.retrieve "
+            "python -m egs_rag.retrieve "
             "ragtest-musique 10"
         )
         sys.exit(1)

@@ -18,7 +18,7 @@ from graphrag.model import (
     TextUnit
 )
 from graphrag.index.utils import gen_md5_hash
-from esg_rag.embedding.embedding import OpenAIBatchAsyncEmbedding
+from egs_rag.embedding.embedding import OpenAIBatchAsyncEmbedding
 from graphrag.query.llm.oai.embedding import OpenAIEmbedding
 from graphrag.query.llm.oai.typing import OpenaiApiType
 from graphrag.index.operations.embed_text import embed_text
@@ -29,8 +29,8 @@ from nltk.tokenize import word_tokenize
 from graphrag.index.operations.snapshot import snapshot
 from graphrag.index.storage import PipelineStorage
 from datashaper import VerbCallbacks
-from esg_rag.keyword_index import build_keyword_index
-from esg_rag.topology import (
+from egs_rag.keyword_index import build_keyword_index
+from egs_rag.topology import (
     select_topology_core_chunks,
 )
 

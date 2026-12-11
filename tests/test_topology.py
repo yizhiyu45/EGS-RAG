@@ -1,7 +1,7 @@
 import networkx as nx
 import numpy as np
 
-from esg_rag.topology import select_topology_core_chunks
+from egs_rag.topology import select_topology_core_chunks
 
 
 def test_topology_selection_is_deterministic_and_respects_budget():

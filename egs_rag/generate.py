@@ -7,7 +7,7 @@ import sys
 import tiktoken
 from tqdm.asyncio import tqdm_asyncio
 
-from esg_rag.search import MyLocalSearch
+from egs_rag.search import MyLocalSearch
 
 from graphrag.query.context_builder.entity_extraction import (
     EntityVectorStoreKey,
@@ -569,10 +569,10 @@ if __name__ == "__main__":
     if len(sys.argv) not in {2, 3}:
         print(
             "用法：\n"
-            "python -m esg_rag.generate "
+            "python -m egs_rag.generate "
             "[root_path] [rf-dqd|direct]\n\n"
             "例如：\n"
-            "python -m esg_rag.generate "
+            "python -m egs_rag.generate "
             "ragtest-musique-topology direct"
         )
         sys.exit(1)

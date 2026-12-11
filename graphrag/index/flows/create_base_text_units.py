@@ -5,7 +5,7 @@
 
 from dataclasses import dataclass
 from typing import Any, cast
-from esg_rag.indexing import filter_text_units
+from egs_rag.indexing import filter_text_units
 
 import pandas as pd
 from datashaper import (
